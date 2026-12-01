@@ -9,65 +9,64 @@
 <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f6f3ec; --card:#fffdf8; --ink:#23262b; --muted:#7a7468;
-    --line:#e7e1d4; --accent:#2f6f5e; --accent-soft:#e3efe9; --done:#b9b2a3;
-    --fs:1.55rem;
+    --bg:#f4f6f5; --card:#ffffff; --ink:#1d2321; --muted:#5f6b67;
+    --line:#dde3e0; --accent:#1f6b55; --accent-soft:#e6f2ed; --gold:#a87a2a;
+    --fs:1.5rem;
   }
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#14161a; --card:#1c1f24; --ink:#ece8df; --muted:#9a9488;
-      --line:#2b2f36; --accent:#7cc4ad; --accent-soft:#1f2e2a; --done:#5a5850; }
+    :root{ --bg:#121615; --card:#1a1f1e; --ink:#eef2f0; --muted:#a3b0ab;
+      --line:#2b3331; --accent:#5fc2a1; --accent-soft:#1d2d28; --gold:#d9b46a; }
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{margin:0}
   body{background:var(--bg); color:var(--ink); font-family:"Noto Kufi Arabic",system-ui,sans-serif; line-height:1.6}
 
-  header{position:sticky; top:0; z-index:10; background:color-mix(in srgb,var(--bg) 92%,transparent);
-    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
-  .bar{max-width:720px; margin:0 auto; padding:12px 16px 10px}
-  .tabs{display:flex; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:4px; gap:4px}
-  .tab{flex:1; border:0; background:transparent; color:var(--muted); font:600 1rem "Noto Kufi Arabic",sans-serif;
-    padding:10px 8px; border-radius:10px; cursor:pointer; transition:.2s}
-  .tab[aria-selected="true"]{background:var(--accent); color:#fff}
-  @media (prefers-color-scheme: dark){ .tab[aria-selected="true"]{color:#10201b} }
-  .meta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; font-size:.82rem; color:var(--muted)}
-  .progress{flex:1; height:6px; background:var(--line); border-radius:99px; overflow:hidden}
+  header{position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); box-shadow:0 2px 10px rgba(0,0,0,.04)}
+  .bar{max-width:760px; margin:0 auto; padding:12px 14px}
+  .tabs{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .tab{border:2px solid var(--line); background:var(--card); color:var(--ink); font:600 1.1rem "Noto Kufi Arabic",sans-serif;
+    padding:12px 8px; border-radius:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px}
+  .tab[aria-selected="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+  @media (prefers-color-scheme: dark){ .tab[aria-selected="true"]{color:#0d1b16} }
+  .meta{display:flex; align-items:center; gap:10px; margin-top:10px; font-size:.85rem; color:var(--muted)}
+  .progress{flex:1; height:8px; background:var(--line); border-radius:99px; overflow:hidden}
   .progress i{display:block; height:100%; width:0; background:var(--accent); border-radius:99px; transition:width .3s}
   .tools{display:flex; gap:6px}
   .tools button{border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:9px;
-    min-width:34px; height:32px; font:600 .85rem "Noto Kufi Arabic",sans-serif; cursor:pointer}
+    min-width:38px; height:34px; font:600 .9rem "Noto Kufi Arabic",sans-serif; cursor:pointer}
 
-  main{max-width:720px; margin:0 auto; padding:18px 16px 80px}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px 20px 16px;
-    margin-bottom:14px; cursor:pointer; user-select:none; transition:opacity .3s, transform .1s}
-  .card:active{transform:scale(.995)}
-  .pre{font-family:"Amiri",serif; color:var(--accent); font-size:calc(var(--fs) * .8); margin-bottom:6px}
-  .text{font-family:"Amiri",serif; font-size:var(--fs); line-height:2.15; text-align:justify; text-wrap:pretty}
-  .virtue{margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); font-family:"Amiri",serif;
-    font-size:calc(var(--fs) * .68); color:var(--muted); line-height:1.9}
-  .foot{display:flex; align-items:center; justify-content:space-between; margin-top:14px}
-  .num{font-size:.78rem; color:var(--muted)}
-  .count{display:flex; align-items:center; gap:8px; background:var(--accent-soft); color:var(--accent);
-    border-radius:99px; padding:6px 16px; font-weight:600; font-size:1rem; min-width:88px; justify-content:center}
-  .count small{font-weight:400; opacity:.75; font-size:.75rem}
-  .card.done{opacity:.45}
-  .card.done .count{background:transparent; color:var(--done)}
-  .card.done .count::before{content:"✓"}
-  .card.done .count span, .card.done .count small{display:none}
-  .card.done .text, .card.done .virtue{display:none}
-  .card.done .pre{display:none}
-  .card.done .collapsed{display:block}
-  .collapsed{display:none; font-family:"Amiri",serif; font-size:1.1rem; color:var(--muted);
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  main{max-width:760px; margin:0 auto; padding:16px 14px 80px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; margin-bottom:16px; overflow:hidden; scroll-margin-top:140px}
+  .card-head{display:flex; align-items:center; justify-content:space-between; padding:10px 18px;
+    background:var(--accent-soft); border-bottom:1px solid var(--line); font-size:.9rem}
+  .card-head .num{color:var(--muted)}
+  .times{font-weight:600; color:var(--accent); font-size:1rem}
+  .body{padding:18px 20px 6px}
+  .pre{font-family:"Amiri",serif; color:var(--accent); font-size:calc(var(--fs) * .85); margin-bottom:4px}
+  .text{font-family:"Amiri",serif; font-size:var(--fs); line-height:2.1}
+  .virtue{margin-top:12px; padding:10px 14px; border-radius:12px; background:var(--bg);
+    font-family:"Amiri",serif; font-size:calc(var(--fs) * .72); color:var(--muted); line-height:1.9}
+  .counter{display:flex; align-items:center; gap:14px; padding:14px 20px 18px}
+  .tap{flex:1; display:flex; align-items:center; justify-content:center; gap:12px; border:0; cursor:pointer;
+    background:var(--accent); color:#fff; border-radius:14px; padding:12px; font:600 1.05rem "Noto Kufi Arabic",sans-serif;
+    user-select:none; transition:transform .08s}
+  @media (prefers-color-scheme: dark){ .tap{color:#0d1b16} }
+  .tap:active{transform:scale(.98)}
+  .tap b{font-size:1.9rem; line-height:1; min-width:1.5em; text-align:center}
+  .undo{border:1px solid var(--line); background:var(--card); color:var(--muted); border-radius:12px;
+    width:48px; height:48px; font-size:1.2rem; cursor:pointer}
+  .card.done{border-color:var(--accent)}
+  .card.done .text, .card.done .pre{opacity:.55}
+  .card.done .tap{background:var(--accent-soft); color:var(--accent)}
 
-  .finish{display:none; text-align:center; padding:30px 10px; font-family:"Amiri",serif; font-size:1.4rem; color:var(--accent)}
+  .finish{display:none; text-align:center; padding:30px 10px; font-family:"Amiri",serif; font-size:1.5rem; color:var(--accent)}
   .finish.show{display:block}
   .finish button{margin-top:12px; border:1px solid var(--line); background:var(--card); color:var(--ink);
-    border-radius:10px; padding:8px 18px; font:600 .9rem "Noto Kufi Arabic",sans-serif; cursor:pointer}
-  .hint{text-align:center; color:var(--muted); font-size:.8rem; margin:0 0 14px}
-  footer{text-align:center; color:var(--muted); font-size:.75rem; padding:0 16px 30px}
+    border-radius:10px; padding:8px 18px; font:600 .95rem "Noto Kufi Arabic",sans-serif; cursor:pointer}
+  footer{text-align:center; color:var(--muted); font-size:.8rem; padding:0 16px 30px}
   footer a{color:inherit}
 </style>
 </head>
@@ -84,14 +83,13 @@
       <div class="tools">
         <button id="fsDown" aria-label="تصغير الخط">أ-</button>
         <button id="fsUp" aria-label="تكبير الخط">أ+</button>
-        <button id="reset" aria-label="إعادة العد">↺</button>
+        <button id="reset" aria-label="إعادة العد" title="ابدأ من جديد">↺</button>
       </div>
     </div>
   </div>
 </header>
 
 <main>
-  <p class="hint">اضغط على الذكر للعدّ — يُطوى تلقائيًا عند انتهائه</p>
   <div id="list"></div>
   <div class="finish" id="finish">تقبّل الله منك 🤍<br><button id="reset2">ابدأ من جديد</button></div>
 </main>
@@ -190,6 +188,8 @@ function key(){ return "azkar-" + cur + "-" + today(); }
 function load(){ state = store.get(key(), DATA[cur].map(z => z[1])); }
 function save(){ store.set(key(), state); }
 
+function times(n){ return n === 1 ? "مرة واحدة" : n === 2 ? "مرتين" : n <= 10 ? ar(n) + " مرات" : ar(n) + " مرة"; }
+
 function render(){
   load();
   document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.k === cur));
@@ -197,15 +197,17 @@ function render(){
   DATA[cur].forEach((z, i) => {
     const [text, count, virtue, pre] = z;
     const c = document.createElement("article");
-    c.className = "card"; c.dataset.i = i;
+    c.className = "card";
     c.innerHTML =
-      (pre ? '<div class="pre">' + pre + '</div>' : "") +
-      '<div class="text">' + text + '</div>' +
-      '<div class="collapsed">' + text + '</div>' +
-      (virtue ? '<div class="virtue">' + virtue + '</div>' : "") +
-      '<div class="foot"><span class="num">' + ar(i+1) + ' / ' + ar(DATA[cur].length) + '</span>' +
-      '<span class="count"><span>' + ar(state[i]) + '</span>' + (count > 1 ? '<small>من ' + ar(count) + '</small>' : "") + '</span></div>';
-    c.addEventListener("click", () => tap(i, c));
+      '<div class="card-head"><span class="times">يُقال ' + times(count) + '</span><span class="num">' + ar(i+1) + ' من ' + ar(DATA[cur].length) + '</span></div>' +
+      '<div class="body">' +
+        (pre ? '<div class="pre">' + pre + '</div>' : "") +
+        '<div class="text">' + text + '</div>' +
+        (virtue ? '<div class="virtue">' + virtue + '</div>' : "") +
+      '</div>' +
+      '<div class="counter"><button class="tap"></button><button class="undo" title="رجوع خطوة">↺</button></div>';
+    c.querySelector(".tap").addEventListener("click", () => tap(i, c));
+    c.querySelector(".undo").addEventListener("click", () => { state[i] = Math.min(count, state[i] + 1); save(); paint(i, c); progress(); });
     list.appendChild(c);
     paint(i, c);
   });
@@ -213,23 +215,27 @@ function render(){
 }
 
 function paint(i, c){
-  c.classList.toggle("done", state[i] <= 0);
-  const s = c.querySelector(".count span"); if (s) s.textContent = ar(Math.max(state[i],0));
+  const count = DATA[cur][i][1], left = Math.max(state[i], 0);
+  c.classList.toggle("done", left === 0);
+  c.querySelector(".tap").innerHTML = left === 0
+    ? "✓ تم"
+    : (count === 1 ? "اضغط عند الانتهاء" : '<span>المتبقي</span><b>' + ar(left) + '</b><span>من ' + ar(count) + '</span>');
 }
 
 function tap(i, c){
-  if (state[i] <= 0){ state[i] = DATA[cur][i][1]; paint(i, c); save(); progress(); return; } // tap done card to reopen
+  if (state[i] <= 0) return;
   state[i]--; save(); paint(i, c); progress();
   if (navigator.vibrate) navigator.vibrate(state[i] === 0 ? [30,40,30] : 12);
   if (state[i] === 0){
-    const next = [...document.querySelectorAll(".card")].find((el, j) => j > i && state[j] > 0);
-    if (next) setTimeout(() => next.scrollIntoView({behavior:"smooth", block:"center"}), 250);
+    const cards = [...document.querySelectorAll(".card")];
+    const next = cards.find((el, j) => j > i && state[j] > 0);
+    if (next) setTimeout(() => next.scrollIntoView({behavior:"smooth", block:"start"}), 350);
   }
 }
 
 function progress(){
   const total = DATA[cur].length, done = state.filter(v => v <= 0).length;
-  $("#pcount").textContent = ar(done) + ' / ' + ar(total);
+  $("#pcount").textContent = "أنهيت " + ar(done) + " من " + ar(total);
   $("#pbar").style.width = (done/total*100) + "%";
   $("#finish").classList.toggle("show", done === total);
 }
@@ -237,7 +243,7 @@ function progress(){
 function reset(){ state = DATA[cur].map(z => z[1]); save(); render(); window.scrollTo({top:0, behavior:"smooth"}); }
 
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
-  cur = t.dataset.k; history.replaceState(null, "", "#" + cur); render(); window.scrollTo({top:0});
+  cur = t.dataset.k; history.replaceState(null, "", "#" + cur); render(); window.scrollTo({top:0, behavior:"smooth"});
 }));
 $("#reset").onclick = reset; $("#reset2").onclick = reset;
 $("#fsUp").onclick = () => setFs(.1); $("#fsDown").onclick = () => setFs(-.1);
